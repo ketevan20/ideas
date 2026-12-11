@@ -1,9 +1,10 @@
 <?php
 
 use App\Models\User;
+use Tests\TestCase;
 
-it('login', function () {
-    /** @var \Tests\TestCase $this */
+it('login', function (): void {
+    /** @var TestCase $this */
     $user = User::factory()->create(['password' => 'password']);
 
     visit('/register')
@@ -15,8 +16,8 @@ it('login', function () {
     $this->assertAuthenticated();
 });
 
-it('logout', function() {
-    /** @var \Tests\TestCase $this */
+it('logout', function (): void {
+    /** @var TestCase $this */
     $user = User::factory()->create(['password' => 'password']);
 
     $this->actingAs($user);

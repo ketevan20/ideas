@@ -1,7 +1,9 @@
 <?php
 
-test('the application returns a successful response', function () {
-    /** @var \Tests\TestCase $this */
+use Tests\TestCase;
+
+test('the application returns a successful response', function (): void {
+    /** @var TestCase $this */
     visit('/register')
         ->fill('name', 'John Doe')
         ->fill('email', 'john@example.com')
@@ -10,8 +12,8 @@ test('the application returns a successful response', function () {
         ->assertPathIs('/');
 });
 
-it('require a valid email', function() {
-    /** @var \Tests\TestCase $this */
+it('require a valid email', function (): void {
+    /** @var TestCase $this */
     visit('/register')
         ->fill('name', 'John Doe')
         ->fill('email', 'john')
