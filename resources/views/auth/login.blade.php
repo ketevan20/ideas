@@ -6,7 +6,7 @@
             <x-form.field type="email" name="email" label="Email" placeholder="jeffrey@gmail.com" />
             <x-form.field name="password" type="password" label="Password" placeholder="••••••••" />
 
-            <button type="submit" class="btn mt-2 h-10 w-full">Log in</button>
+            <button type="submit" class="btn mt-2 h-10 w-full" data-test="login-button">Log in</button>
         </form>
     </x-form>
 </x-layout>
