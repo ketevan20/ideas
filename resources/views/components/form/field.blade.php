@@ -1,16 +1,28 @@
-@props(['label', 'name', 'type' => 'text'])
-<div class="space-y-4">
-    <label for="{{ $name }}" class="{{ $name }}">{{ $label }}</label>
-    <input
-        type="{{ $type }}"
-        name="{{ $name }}"
-        id="{{ $name }}"
-        class="input"
-        {{ $attributes }}
-        value="{{ old($name, '') }}"
-    />
+@props(['label' => false, 'name', 'type' => 'text'])
 
-    @error($name)
-        <p class="error">{{ $message }}</p>
-    @enderror
+<div class="space-y-2">
+    @if ($label)
+        <label for="{{ $name }}" class="label">{{ $label }}</label> 
+    @endif
+
+    @if ($type==="textarea")
+        <textarea
+            name="{{ $name }}"
+            id="{{ $name }}"
+            type="textarea"
+            class='textarea'
+            {{ $attributes }}
+        >{{ old($name) }}</textarea>
+    @else 
+        <input
+            type="{{ $type }}"
+            name="{{ $name }}"
+            id="{{ $name }}"
+            class="input"
+            {{ $attributes }}
+            value="{{ old($name, '') }}"
+        />
+    @endif
+
+    <x-form.error name="{{ $name }}"/>
 </div>
