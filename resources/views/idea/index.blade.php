@@ -6,9 +6,10 @@
         
             <x-card 
                 x-data
+                data-test="create-idea-button"
                 @click="$dispatch('open-modal', 'create-idea')"
                 is='button' 
-                type="submit"
+                type="button"
                 class='w-full text-left mt-10 cursor-pointer h-32'
                 >
                 <p>What's the idea?</p>
@@ -64,6 +65,7 @@
                             @foreach (App\IdeaStatus::cases() as $status)
                                  <button 
                                     type='button' 
+                                    data-test="button-status-{{ $status->value }}"
                                     @click="status = @js($status->value)" 
                                     class="btn flex-1 h-10"
                                     :class="{'btn-outlined': status !== @js($status->value)}"

@@ -5,7 +5,7 @@
         <label for="{{ $name }}" class="label">{{ $label }}</label> 
     @endif
 
-    @if ($type==="textarea")
+    @if ($type === "textarea")
         <textarea
             name="{{ $name }}"
             id="{{ $name }}"
