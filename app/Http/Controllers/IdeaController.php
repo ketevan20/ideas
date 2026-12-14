@@ -42,7 +42,11 @@ class IdeaController extends Controller
      */
     public function store(StoreIdeaRequest $request, #[CurrentUser] User $user)
     {
-        $user->ideas()->create($request->validated());
+        $idea = $user->ideas()->create($request->safe()->except('steps'));
+
+        $idea->steps()->createMany(
+            collect($request->steps)->map(fn($step) => ['description' => $step])
+        );
 
         return to_route('idea.index')->with('success', 'Idea created');
     }
