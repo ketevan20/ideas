@@ -1,10 +1,9 @@
 <?php
 
-use App\Models\Idea;
 use App\Models\User;
 use Tests\TestCase;
 
-it('creates a new idea', function() {
+it('creates a new idea', function (): void {
     /** @var TestCase $this */
     $this->actingAs($user = User::factory()->create());
 
@@ -24,6 +23,6 @@ it('creates a new idea', function() {
         'title' => 'Some example title',
         'status' => 'completed',
         'description' => 'An example description',
-        'links' => ['http://example.com', 'http://laravel.com']
+        'links' => ['http://example.com', 'http://laravel.com'],
     ]);
 });

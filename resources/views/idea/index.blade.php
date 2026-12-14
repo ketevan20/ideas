@@ -65,11 +65,12 @@
                     newLink: '',
                     links: [],
                     newStep: '',
-                    steps: []
+                    steps: [],
+                    hasImage: false
                 }" 
                 method='POST' 
                 action="{{ route('idea.store') }}"
-                enctype="multipart/form-data"
+                x-bind:enctype="hasImage ? 'multipart/form-data' 
             >
                 @csrf
 
@@ -101,7 +102,7 @@
 
                     <div class="space-y-2">
                         <label for="image" class="label">Featured Image</label>
-                        <input type="file" name="image" accept="image/*">
+                        <input type="file" name="image" accept="image/*" @change="hasImage = $event.target.files.length > 0" >
                         <x-form.error name="image"/>
                     </div>
                     
@@ -128,7 +129,7 @@
                                 <input 
                                     x-model="newStep"
                                     id="new-step"
-                                    data-test="new-link"
+                                    data-test="new-step"
                                     placeholder="What needs to be done?"
                                     class="input flex-1"
                                     spellcheck="false"
