@@ -70,7 +70,7 @@
                 }" 
                 method='POST' 
                 action="{{ route('idea.store') }}"
-                x-bind:enctype="hasImage ? 'multipart/form-data' 
+                x-bind:enctype="hasImage ? 'multipart/form-data' : false"
             >
                 @csrf
 
