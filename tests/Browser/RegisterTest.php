@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 test('the application returns a successful response', function (): void {
@@ -9,7 +10,14 @@ test('the application returns a successful response', function (): void {
         ->fill('email', 'john@example.com')
         ->fill('password', 'password')
         ->click('Create Account')
-        ->assertPathIs('/');
+        ->assertRoute('idea.index');
+
+    $this->assertAuthenticated();
+
+    expect(Auth::user())->toMatchArray([
+        'name' => 'John Doe',
+        'email' => 'john@example.com',
+    ]);
 });
 
 it('require a valid email', function (): void {

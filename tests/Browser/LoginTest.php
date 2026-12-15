@@ -7,11 +7,11 @@ it('login', function (): void {
     /** @var TestCase $this */
     $user = User::factory()->create(['password' => 'password']);
 
-    visit('/register')
+    visit('/login')
         ->fill('email', $user->email)
         ->fill('password', 'password')
         ->click('@login-button')
-        ->assertPathIs('/');
+        ->assertRoute('idea.index');
 
     $this->assertAuthenticated();
 });
