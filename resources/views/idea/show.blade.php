@@ -43,8 +43,8 @@
             </div>
 
             @if ($idea->description)
-                <x-card class='mt-6'>
-                    <div class="text-foreground maw-w-none cursor-pointer">{{ $idea->description }}</div>
+                <x-card class='mt-6' is="div">
+                    <div class="text-foreground maw-w-none cursor-pointer prose prose-invert">{!! $idea->formattedDescription !!}</div>
                 </x-card>
             @endif
 

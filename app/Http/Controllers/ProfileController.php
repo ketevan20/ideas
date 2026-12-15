@@ -23,7 +23,7 @@ class ProfileController extends Controller
     public function update(Request $request, #[CurrentUser] User $user)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'min:10', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required', 'string', 'email', 'max:255',
                 Rule::unique('users', 'email')->ignore($user->id),
