@@ -4,7 +4,7 @@ use App\Models\Idea;
 use App\Models\User;
 use Tests\TestCase;
 
-it('shows the initial title', function() {
+it('shows the initial title', function (): void {
     /** @var TestCase $this */
     $this->actingAs($user = User::factory()->create());
 
@@ -14,7 +14,6 @@ it('shows the initial title', function() {
         ->click('@edit-idea-button')
         ->assertValue('title', $idea->title);
 });
-
 
 it('edits a new idea', function (): void {
     /** @var TestCase $this */
