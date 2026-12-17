@@ -59,6 +59,11 @@
                     </x-card>
                 @endforelse
             </div>
+            
+            {{-- Pagination --}}
+            <div class="mt-6">
+                {{ $ideas->onEachSide(4)->links() }}
+            </div>
         </div>
 
         {{-- modal --}}

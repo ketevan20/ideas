@@ -29,7 +29,8 @@ class IdeaController extends Controller
                     ->orWhere('description', 'LIKE', "%{$search}%");
             })
             ->latest()
-            ->get();
+            ->paginate(2)
+            ->withQueryString();
 
         return view('idea.index', [
             'ideas' => $ideas,
