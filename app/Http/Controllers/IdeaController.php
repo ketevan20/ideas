@@ -19,9 +19,15 @@ class IdeaController extends Controller
      */
     public function index(Request $request, #[CurrentUser] User $user)
     {
+        $search = $request->input('search');
+
         $ideas = $user
             ->ideas()
             ->when(in_array($request->status, IdeaStatus::values()), fn ($query) => $query->where('status', $request->status))
+            ->when($search, function ($query, $search) {
+                $query->where('title', 'LIKE', "%{$search}%")
+                    ->orWhere('description', 'LIKE', "%{$search}%");
+            })
             ->latest()
             ->get();
 
