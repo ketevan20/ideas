@@ -2,5 +2,5 @@
 
 return [
     'title' => 'იდეები',
-    'description' => 'შექმენი გეგმა.'
+    'description' => 'შექმენი გეგმა.',
 ];

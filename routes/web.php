@@ -33,5 +33,4 @@ Route::post('/logout', [SessionsController::class, 'destroy'])->middleware('auth
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')->middleware('auth');
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.edit')->middleware('auth');
 
-
 Route::get('/change/{locale}', [LanguageController::class, 'setLocale'])->name('language.change');

@@ -24,7 +24,7 @@ class IdeaController extends Controller
         $ideas = $user
             ->ideas()
             ->when(in_array($request->status, IdeaStatus::values()), fn ($query) => $query->where('status', $request->status))
-            ->when($search, function ($query, $search) {
+            ->when($search, function ($query, $search): void {
                 $query->where('title', 'LIKE', "%{$search}%")
                     ->orWhere('description', 'LIKE', "%{$search}%");
             })

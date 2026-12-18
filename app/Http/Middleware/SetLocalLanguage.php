@@ -17,6 +17,7 @@ class SetLocalLanguage
     {
         $lang = session('lang', 'en');
         app()->setLocale($lang);
+
         return $next($request);
     }
 }

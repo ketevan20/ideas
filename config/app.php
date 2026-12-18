@@ -123,7 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
-
     /*
     |--------------------------------------------------------------------------
     | Custom Configuration
@@ -131,6 +130,6 @@ return [
     |
     |
     */
-    'available_locales' => ["en", "ka"],
+    'available_locales' => ['en', 'ka'],
 
 ];
