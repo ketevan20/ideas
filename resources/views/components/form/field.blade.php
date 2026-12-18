@@ -2,18 +2,18 @@
 
 <div class="space-y-2">
     @if ($label)
-        <label for="{{ $name }}" class="label">{{ $label }}</label> 
+        <label for="{{ $name }}" class="label">{{ $label }}</label>
     @endif
 
-    @if ($type === "textarea")
+    @if ($type === 'textarea')
         <textarea
             name="{{ $name }}"
             id="{{ $name }}"
             type="textarea"
-            class='textarea'
+            class="textarea"
             {{ $attributes }}
         >{{ old($name, $value) }}</textarea>
-    @else 
+    @else
         <input
             type="{{ $type }}"
             name="{{ $name }}"
@@ -24,5 +24,5 @@
         />
     @endif
 
-    <x-form.error name="{{ $name }}"/>
+    <x-form.error name="{{ $name }}" />
 </div>

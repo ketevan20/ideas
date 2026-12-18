@@ -5,7 +5,13 @@
             @method('PATCH')
 
             <x-form.field name="name" label="Name" placeholder="Jeffrey Way" :value="$user->name" />
-            <x-form.field type="email" name="email" label="Email" placeholder="jeffrey@gmail.com" :value="$user->email" />
+            <x-form.field
+                type="email"
+                name="email"
+                label="Email"
+                placeholder="jeffrey@gmail.com"
+                :value="$user->email"
+            />
             <x-form.field name="password" type="password" label="New Password" placeholder="••••••••" />
 
             <button type="submit" class="btn mt-2 h-10 w-full">Update Account</button>
