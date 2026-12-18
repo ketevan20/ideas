@@ -2,29 +2,33 @@
     <div>
         <header class="py-8 md:py-12">
             <h1 class="text-3xl font-bold">Ideas</h1>
-            <p class="text-muted-foreground text-sm mt-2"> Capture yor thoughts. Make a plan.</p>
-        
-            <x-card 
+            <p class="text-muted-foreground mt-2 text-sm">Capture yor thoughts. Make a plan.</p>
+
+            <x-card
                 x-data
                 data-test="create-idea-button"
                 @click="$dispatch('open-modal', 'create-idea')"
-                is='button' 
+                is="button"
                 type="button"
-                class='w-full text-left mt-10 cursor-pointer h-32'
-                >
+                class="mt-10 h-32 w-full cursor-pointer text-left"
+            >
                 <p>What's the idea?</p>
             </x-card>
         </header>
 
-        <div class="flex justify-between items-center gap-4 flex-wrap">
+        <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-                <a href="{{ route('idea.index', ['search' => request('search')]) }}" class="btn {{ request()->has('status') ? 'btn-outlined' : '' }}">All</a>
+                <a
+                    href="{{ route('idea.index', ['search' => request('search')]) }}"
+                    class="btn {{ request()->has('status') ? 'btn-outlined' : '' }}"
+                >All</a>
                 @foreach (App\IdeaStatus::cases() as $status)
-                    <a 
-                        href="{{ route('idea.index', ['search' => request('search'), 'status' => $status->value ]) }}" 
+                    <a
+                        href="{{ route('idea.index', ['search' => request('search'), 'status' => $status->value ]) }}"
                         class="btn {{ request('status') === $status->value ? '' : 'btn-outlined' }}"
                     >
-                        {{ $status->label() }} <span class="text-xs pl-3">{{ $statusCounts->get($status->value) }}</span>
+                        {{ $status->label() }}
+                        <span class="pl-3 text-xs">{{ $statusCounts->get($status->value) }}</span>
                     </a>
                 @endforeach
             </div>
@@ -32,13 +36,17 @@
             <x-search-bar></x-search-bar>
         </div>
 
-        <div class="mt-10 text-muted-foreground">
-            <div class="grid md:grid-cols-2 gap-6">
-                @forelse($ideas as $idea)
+        <div class="text-muted-foreground mt-10">
+            <div class="grid gap-6 md:grid-cols-2">
+                @forelse ($ideas as $idea)
                     <x-card href="{{ route('idea.show', $idea) }}">
                         @if ($idea->image_path)
-                            <div class="mb-4 -mx-4 -mt-4 rounded-t-lg overflow-hidden">
-                                <img src="{{ asset('storage/' . $idea->image_path) }}" alt="" class="w-full h-48 object-cover">                
+                            <div class="-mx-4 -mt-4 mb-4 overflow-hidden rounded-t-lg">
+                                <img
+                                    src="{{ asset('storage/' . $idea->image_path) }}"
+                                    alt=""
+                                    class="h-48 w-full object-cover"
+                                />
                             </div>
                         @endif
 
@@ -55,15 +63,13 @@
                     </x-card>
                 @empty
                     <x-card>
-                        <h2 class="text-sm font-bold ">No ideas at this time</h2>
+                        <h2 class="text-sm font-bold">No ideas at this time</h2>
                     </x-card>
                 @endforelse
             </div>
-            
+
             {{-- Pagination --}}
-            <div class="mt-6">
-                {{ $ideas->onEachSide(4)->links() }}
-            </div>
+            <div class="mt-6">{{ $ideas->onEachSide(4)->links() }}</div>
         </div>
 
         {{-- modal --}}
