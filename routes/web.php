@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\IdeaController;
 use App\Http\Controllers\IdeaImageController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\SessionsController;
@@ -31,3 +32,6 @@ Route::post('/logout', [SessionsController::class, 'destroy'])->middleware('auth
 
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit')->middleware('auth');
 Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.edit')->middleware('auth');
+
+
+Route::get('/change/{locale}', [LanguageController::class, 'setLocale'])->name('language.change');

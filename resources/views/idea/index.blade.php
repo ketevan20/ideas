@@ -1,8 +1,8 @@
 <x-layout>
     <div>
         <header class="py-8 md:py-12">
-            <h1 class="text-3xl font-bold">Ideas</h1>
-            <p class="text-muted-foreground mt-2 text-sm">Capture yor thoughts. Make a plan.</p>
+            <h1 class="text-3xl font-bold">{{ __('text.title') }}</h1>
+            <p class="text-muted-foreground mt-2 text-sm">{{ __('text.description') }}</p>
 
             <x-card
                 x-data
